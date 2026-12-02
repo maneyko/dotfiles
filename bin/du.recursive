@@ -4,7 +4,7 @@ source "argparse.sh"
 
 ARG_DIRECTORY='.'
 
-ARG_SIZE_MB=1
+ARG_MIN_SIZE_MB=1
 
 arg_positional "[directory]       [The directory to get file size contents. Default: '$ARG_DIRECTORY']"
 arg_optional   "[min-size-mb] [s] [Minimum size to enter recursion (in MiB). Default: $ARG_MIN_SIZE_MB]"

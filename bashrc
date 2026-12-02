@@ -357,7 +357,9 @@ else
   alias ag="ag --color-match '0;35' --hidden --ignore '\\.git/*' --ignore '\\.terraform/*'"
 fi
 
-alias mv='mv -i'
+if [[ -n $INTERACTIVE ]]; then
+  alias mv='mv -i'
+fi
 
 alias l='ls -hl'
 alias ll='ls -hl'

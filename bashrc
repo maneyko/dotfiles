@@ -328,13 +328,21 @@ fi
 
 cp() {
   local cmd=$(type -P uu-cp gcp cp | head -1)
+  local flags
+  if [[ -n $INTERACTIVE ]]; then
+    flags="-i"
+  fi
   # `command` prevents infinite recursion
-  command "$cmd" -i "$@"
+  command "$cmd" $flags "$@"
 }
 
 grep() {
   local cmd=$(type -P ggrep grep | head -1)
-  command "$cmd" -i --color=auto "$@"
+  local flags
+  if [[ -n $INTERACTIVE ]]; then
+    flags="-i"
+  fi
+  command "$cmd" $flags --color=auto "$@"
 }
 
 if command -v rg >/dev/null 2>&1; then
@@ -523,7 +531,7 @@ log_time "After bashrc.local"
 # -----
 
 f=$HOME/.pythonrc.py
-[[ -f $f ]] && export PYTHONSTARTUP="$HOME/.pythonrc.py"
+[[ -f $f && -n $INTERACTIVE ]] && export PYTHONSTARTUP="$HOME/.pythonrc.py"
 
 export GRPC_PYTHON_BUILD_SYSTEM_OPENSSL=1
 export GRPC_PYTHON_BUILD_SYSTEM_ZLIB=1

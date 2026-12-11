@@ -14,6 +14,7 @@ local enable_treesitter = {
   "gotmpl",
   "ini",
   "helm",
+  "help",
 
   -- Current issues with Bash
   --   * Treesitter nodes structure:

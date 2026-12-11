@@ -3,13 +3,7 @@ vim.pack.add({
   "https://github.com/rrethy/nvim-treesitter-endwise",
   "https://github.com/tpope/vim-rails",
   "https://github.com/Vimjas/vim-python-pep8-indent",
-})
-
-vim.pack.add({
-  {
-    src     = "https://github.com/maneyko/nvim-treesitter-rails",
-    version = "vim-ruby-generic-captures-v2",
-  }
+  "https://github.com/maneyko/nvim-treesitter-rails",
 })
 
 vim.pack.add({ "https://github.com/YaroSpace/lua-console.nvim" })

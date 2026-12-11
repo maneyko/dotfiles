@@ -46,24 +46,3 @@ vim.api.nvim_set_hl(0, "MatchWord", { fg = "NONE", bg = "NONE" }) -- Do not high
 vim.pack.add({ "https://github.com/junegunn/vim-easy-align" })
 vim.keymap.set("n", "ga", "<Plug>(EasyAlign)", { remap = false })
 vim.keymap.set("x", "ga", "<Plug>(EasyAlign)", { remap = false }) -- Visual-only mode, not select mode
-
-local markdown_options = {
-  {"'", "'", { ignore = ".*", ignore_pre = ".*", ignore_after = ".*" }}, -- Single quotes are moreso used as apostrophes
-  {'`', '`', { triplet = true }},
-}
-vim.pack.add({ "https://github.com/ZhiyuanLck/smart-pairs" })
-require("pairs"):setup({
-  enable_smart_space = true,
-  pairs = {
-    ["*"] = {
-      {"(", ")"},
-      {"[", "]"},
-      {"{", "}"},
-      {"'", "'"},
-      {'"', '"'},
-      {"`", "`"},
-    },
-    markdown = markdown_options,
-    gitcommit = markdown_options,
-  }
-})

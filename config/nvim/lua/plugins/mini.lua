@@ -29,6 +29,50 @@ vim.keymap.set("x", "S", [[:<C-u>lua MiniSurround.add("visual")<CR>]], { silent 
 -- Make special mapping for "add surrounding for line"
 vim.keymap.set("n", "yss", "ys_", { remap = true })
 
--- require("mini.pairs").setup()
+require("mini.pairs").setup({})
 
--- MiniPairs.open("()", )
+-- Smart space: (|) -> ( | )
+MiniPairs.map("i", " ", {
+  action        = "open",
+  pair          = "  ",
+  neigh_pattern = "[%(%[{][%)%]}]",
+  register      = { bs = false, cr = false },
+})
+
+-- ( | ) -> (|)
+vim.keymap.set("i", "<BS>", function()
+  local col  = vim.fn.col(".")
+  local line = vim.api.nvim_get_current_line()
+  if line:sub(col - 2, col + 1):match("^[%(%[{]  [%)%]}]$") then
+    return vim.keycode("<BS><Del>")
+  end
+  return MiniPairs.bs()
+end, { expr = true, replace_keycodes = false })
+
+-- Typing the third quote of `` or "" opens a ```|``` block
+local function map_triple_quote(quote, neigh_pattern)
+  vim.keymap.set("i", quote, function()
+    local col  = vim.fn.col(".")
+    local line = vim.api.nvim_get_current_line()
+    if line:sub(col - 2, col - 1) == quote:rep(2) and line:sub(col, col) ~= quote then
+      return vim.keycode(quote:rep(4) .. ("<C-g>U<Left>"):rep(3))
+    end
+    return MiniPairs.closeopen(quote:rep(2), neigh_pattern)
+  end, { buffer = true, expr = true, replace_keycodes = false })
+end
+
+vim.api.nvim_create_autocmd("FileType", {
+  pattern  = { "markdown", "gitcommit" },
+  callback = function()
+    vim.keymap.set("i", "'", "'", { buffer = true }) -- Apostrophes, not quotes
+    map_triple_quote("`", "^[^\\]")
+  end,
+})
+
+vim.api.nvim_create_autocmd("FileType", {
+  pattern  = "python",
+  callback = function()
+    map_triple_quote('"', "^[^\\]")
+    map_triple_quote("'", "^[^%a\\]")
+  end,
+})

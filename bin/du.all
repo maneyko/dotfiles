@@ -10,6 +10,4 @@ arg_optional   "[du-flags]  [f] [Flags to pass to 'du' command. Default: '${ARG_
 arg_help "[Get file sizes of all files and directories within the specified directory.]"
 parse_args
 
-echo $ARG_DU_FLAGS
-
 find "${ARG_DIRECTORY%/}" -maxdepth 1 | while read line; do du -$ARG_DU_FLAGS "$line"; done | sort -h

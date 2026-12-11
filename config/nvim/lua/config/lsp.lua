@@ -44,30 +44,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
   end
 })
 
--- vim.api.nvim_create_autocmd("LspAttach", {
---   callback = function(ev)
---     local client = vim.lsp.get_client_by_id(ev.data.client_id)
---     if client then
---       -- vim.keymap.del("n", "K")
---       local bufnr = vim.api.nvim_get_current_buf()
---       vim.keymap.set("n", "K", "<cmd>tab split | lua vim.lsp.buf.definition()<cr>", { desc = "Open definition in new tab", buf = bufnr })
---       vim.keymap.set("n", "<C-space>", "<cmd>lua vim.lsp.buf.hover()<cr>", { desc = "View definition", buf = bufnr })
---
---       -- Disable syntax highlighting
---       -- client.server_capabilities.semanticTokensProvider = nil
---       -- print(vim.inspect(client.server_capabilities))
---     end
---   end,
--- })
-
--- local function make_conf(...)
---   local capabilities = vim.lsp.protocol.make_client_capabilities()
---   capabilities = require("blink.cmp").get_lsp_capabilities(capabilities)
---   return vim.tbl_deep_extend("force", {
---     capabilities = capabilities,
---   }, ...)
--- end
-
 vim.lsp.config("ruby-lsp", {
   cmd          = { "ruby-lsp" },
   filetypes    = { "ruby", "eruby" },
@@ -113,5 +89,3 @@ vim.lsp.config("lua_ls", {
     }
   }
 })
-
-vim.cmd.LSPStart()

@@ -62,7 +62,6 @@ vim.keymap.set("i", "<C-d>",     "<C-o>x",  { desc = "Delete char" })
 vim.keymap.set("i", "<C-j>",     "<C-o>j",  { desc = "Down" })
 vim.keymap.set("i", "<C-n>",     "<C-o>j",  { desc = "Down" })
 vim.keymap.set("i", "<C-k>",     "<C-o>d$", { desc = "Kill line" })
-vim.keymap.set("i", "<C-w>",     "<C-o>dW", { desc = "Backward kill word" })
 vim.keymap.set("i", "<C-p>",     "<C-o>k",  { desc = "Up" })
 vim.keymap.set("i", "<C-b>",     "<C-o>B",  { desc = "Backward word" })
 vim.keymap.set("i", "<C-f>",     "<C-o>W",  { desc = "Forward word" })
@@ -93,7 +92,7 @@ vim.keymap.set("n", "<Esc>", function()
       vim.api.nvim_win_close(win, true)
     end
   end
-end, { desc = "Dismiss floating windows or clear highlights" })
+end, { desc = "Dismiss floating windows" })
 
 vim.keymap.set("n", "<leader>d", function()
   -- print(vim.inspect(vim.diagnostic.config())) -- View current config
@@ -103,9 +102,11 @@ vim.keymap.set("n", "<leader>d", function()
 end, { desc = "Toggle diagnostic sidebar" })
 
 vim.keymap.set("n", "<leader>t", function()
-  if vim.g.ts_enabled then
-    vim.cmd.TSStop()
+  if vim.treesitter.highlighter.active[vim.api.nvim_get_current_buf()] then
+    vim.treesitter.stop()
+    utils.echo_info("Treesitter disabled", 1500)
   else
-    vim.cmd.TSStart()
+    vim.treesitter.start()
+    utils.echo_info("Treesitter enabled", 1500)
   end
 end, { desc = "Toggle treesitter" })

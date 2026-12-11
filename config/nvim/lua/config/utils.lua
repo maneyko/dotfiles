@@ -14,37 +14,6 @@ M.echo_info = function(message, display_timeout_ms)
   M.sleep_and_clear(display_timeout_ms)
 end
 
-local state = {}
-vim.g.autocmd_file_loaded_table = {}
-M.autocmd_file_loaded = function(options)
-  vim.api.nvim_create_autocmd({
-    "BufReadPost",
-    "BufNewFile",
-    "BufEnter",
-  }, {
-    pattern = "*",
-    callback = function()
-      local key = options["name"]..vim.api.nvim_get_current_buf()
-      if state[key] then
-        return
-      else
-        state[key] = true
-      end
-      if vim.bo.filetype == "" then
-        vim.cmd("filetype detect")
-      end
-      local pattern = options["pattern"]
-      if type(pattern) ~= "table" then
-        pattern = { pattern }
-      end
-      if options["pattern"] ~= "*" and not vim.tbl_contains(pattern, vim.bo.filetype) then
-        return
-      end
-      options["callback"]()
-    end
-  })
-end
-
 -- https://github.com/neovim/neovim/discussions/37122#discussioncomment-15352797
 M.stop_lsps = function(info)
 -- function M.stop_lsps(info)
@@ -100,8 +69,8 @@ M.xterm_to_rgb = function(color)
   if color >= 0 and color <= 15 then
     local rgb = system_colors[color]
     r = rgb[1]
-    b = rgb[2]
-    g = rgb[3]
+    g = rgb[2]
+    b = rgb[3]
 
   -- 2. 6x6x6 Color Cube (16-231)
   elseif color >= 16 and color <= 231 then

@@ -1,10 +1,8 @@
 vim.pack.add({
   "https://github.com/tpope/vim-repeat",
-  -- "https://github.com/tpope/vim-endwise",
   "https://github.com/rrethy/nvim-treesitter-endwise",
   "https://github.com/tpope/vim-rails",
   "https://github.com/Vimjas/vim-python-pep8-indent",
-  -- "https://github.com/altermo/ultimate-autopair.nvim",
 })
 
 vim.pack.add({
@@ -38,10 +36,6 @@ require("match-up").setup({
   }
 })
 vim.api.nvim_set_hl(0, "MatchWord", { fg = "NONE", bg = "NONE" }) -- Do not highlight blocks
-
--- vim.pack.add({ "https://github.com/tpope/vim-markdown" })
--- vim.g.markdown_fenced_languages = { "bash=sh", "jq", "html", "python", "ruby", "sql", "yaml", "perl", "diff", "groovy", "lua", "javascript" }
--- vim.g.markdown_syntax_conceal = 0
 
 vim.pack.add({ "https://github.com/junegunn/vim-easy-align" })
 vim.keymap.set("n", "ga", "<Plug>(EasyAlign)", { remap = false })
